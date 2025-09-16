@@ -3,275 +3,401 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ciphermax - Digital Safe</title>
+    <title>Loading...</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
+        
         body {
-            background: linear-gradient(-45deg, #0a0a1a, #1a1a2a, #0a0a1a, #1a1a2a);
-            background-size: 400% 400%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #16162c 100%);
             height: 100vh;
-            overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            animation: gradientMotion 15s ease infinite;
-            color: white;
+            color: #fff;
+            overflow: hidden;
         }
-
-        @keyframes gradientMotion {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .container {
+        
+        .loading-container {
             text-align: center;
-            z-index: 10;
             position: relative;
+            z-index: 10;
         }
-
-        .logo {
-            margin-bottom: 30px;
+        
+        .progress-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 40px;
         }
-
-        .logo h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            background: linear-gradient(to right, #cf0a0a, #dc5e1a, #e9b216, #dc5e1a, #cf0a0a);
+        
+        .outer-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ff2a6d var(--progress), 
+                rgba(255, 42, 109, 0.1) 0deg
+            );
+            box-shadow: 0 0 50px rgba(255, 42, 109, 0.6);
+            transition: all 0.4s ease;
+        }
+        
+        .middle-circle {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            top: 30px;
+            left: 30px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #05d9e8 var(--progress), 
+                rgba(5, 217, 232, 0.1) 0deg
+            );
+            box-shadow: 0 0 40px rgba(5, 217, 232, 0.5);
+            transition: all 0.4s ease;
+        }
+        
+        .inner-circle {
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            top: 60px;
+            left: 60px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #b140f5 var(--progress), 
+                rgba(177, 64, 245, 0.1) 0deg
+            );
+            box-shadow: 0 0 30px rgba(177, 64, 245, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+        
+        .progress-text {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff2a6d, #05d9e8, #b140f5);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            text-shadow: 0 0 15px rgba(220, 94, 26, 0.5);
-            animation: glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
         }
-
-        @keyframes glow {
-            from { text-shadow: 0 0 10px rgba(220, 94, 26, 0.5); }
-            to { text-shadow: 0 0 20px rgba(220, 94, 26, 0.8), 0 0 30px rgba(220, 94, 26, 0.6); }
+        
+        .percentage-symbol {
+            font-size: 1.4rem;
+            vertical-align: super;
+            margin-left: 2px;
+            background: linear-gradient(45deg, #ff2a6d, #05d9e8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
-
-        .loading-circle {
-            position: relative;
-            width: 200px;
-            height: 200px;
-            margin: 0 auto 40px;
+        
+        .orbits {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
         }
-
-        .circle {
+        
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .orbit:nth-child(1) {
+            width: 250px;
+            height: 250px;
+        }
+        
+        .orbit:nth-child(2) {
+            width: 190px;
+            height: 190px;
+        }
+        
+        .orbit:nth-child(3) {
+            width: 130px;
+            height: 130px;
+        }
+        
+        .rotating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .element {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .element:nth-child(1) {
+            top: 10px;
+            left: 50%;
+            background: #ff2a6d;
+            box-shadow: 0 0 10px #ff2a6d;
+        }
+        
+        .element:nth-child(2) {
+            top: 50%;
+            right: 10px;
+            background: #05d9e8;
+            box-shadow: 0 0 10px #05d9e8;
+        }
+        
+        .element:nth-child(3) {
+            bottom: 10px;
+            left: 50%;
+            background: #b140f5;
+            box-shadow: 0 0 10px #b140f5;
+        }
+        
+        .element:nth-child(4) {
+            top: 50%;
+            left: 10px;
+            background: #ffb443;
+            box-shadow: 0 0 10px #ffb443;
+        }
+        
+        .pulse {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: -10px;
+            left: -10px;
+            border: 2px solid rgba(255, 42, 109, 0.3);
+            border-radius: 50%;
+            animation: pulse 3s ease-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.8;
+            }
+            70% {
+                transform: scale(1.1);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .brand {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            opacity: 0.7;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+        
+        /* Particles background */
+        .particles {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            border-radius: 50%;
+            z-index: 1;
         }
-
-        .outer-ring {
-            border: 3px solid transparent;
-            border-top: 3px solid #e9b216;
-            border-right: 3px solid #cf0a0a;
-            animation: rotate 2s linear infinite;
-        }
-
-        .middle-ring {
-            width: 180px;
-            height: 180px;
-            top: 10px;
-            left: 10px;
-            border: 2px solid transparent;
-            border-top: 2px solid #1e90ff;
-            border-right: 2px solid #1e90ff;
-            animation: rotate 1.5s linear infinite reverse;
-        }
-
-        .inner-ring {
-            width: 160px;
-            height: 160px;
-            top: 20px;
-            left: 20px;
-            border: 2px solid transparent;
-            border-top: 2px solid #e9b216;
-            border-right: 2px solid #cf0a0a;
-            animation: rotate 1s linear infinite;
-        }
-
-        .core {
-            width: 140px;
-            height: 140px;
-            top: 30px;
-            left: 30px;
-            background: radial-gradient(circle, #0a0a1a 40%, #1a1a2a 100%);
-            box-shadow: 0 0 20px rgba(233, 178, 22, 0.3),
-                        0 0 40px rgba(30, 144, 255, 0.2),
-                        inset 0 0 15px rgba(207, 10, 10, 0.4);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .core-inner {
-            width: 20px;
-            height: 20px;
-            background: #e9b216;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #e9b216, 0 0 20px #e9b216;
-            animation: pulse 1.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes pulse {
-            from { transform: scale(1); opacity: 0.8; }
-            to { transform: scale(1.2); opacity: 1; }
-        }
-
-        @keyframes rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .loading-text {
-            font-size: 1.2rem;
-            color: #d4d4d4;
-            margin-bottom: 20px;
-            height: 30px;
-        }
-
-        .typing-text {
-            font-size: 1.5rem;
-            color: #f0f0f0;
-            min-height: 60px;
-            margin: 20px auto;
-            max-width: 600px;
-        }
-
-        .typing-text span {
-            display: inline-block;
-            overflow: hidden;
-            border-right: 2px solid #e9b216;
-            white-space: nowrap;
-            animation: blink 0.75s step-end infinite;
-        }
-
-        @keyframes blink {
-            from, to { border-color: transparent; }
-            50% { border-color: #e9b216; }
-        }
-
-        .progress-container {
-            width: 300px;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            margin: 20px auto;
-            overflow: hidden;
-        }
-
-        .progress-bar {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(to right, #cf0a0a, #e9b216, #1e90ff);
-            border-radius: 10px;
-            transition: width 0.3s ease;
-        }
-
-        .windows-style {
+        
+        .particle {
             position: absolute;
-            bottom: 20px;
-            width: 100%;
-            text-align: center;
-            font-size: 0.9rem;
-            color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
         }
-
-        /* Custom Scrollbar */
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+            50% {
+                transform: translateY(-40px) translateX(-10px);
+            }
+            75% {
+                transform: translateY(-20px) translateX(10px);
+            }
+        }
+        
+        /* Custom scrollbar */
         ::-webkit-scrollbar {
             width: 12px;
         }
-
+        
         ::-webkit-scrollbar-track {
-            background: #0a0a1a;
+            background: #1a1a2e;
         }
-
+        
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(to bottom, #cf0a0a, #1e90ff, #e9b216);
+            background: linear-gradient(to bottom, #ff2a6d, #b140f5);
             border-radius: 6px;
         }
-
+        
         ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(to bottom, #ff0a0a, #2a9aff, #ffd700);
+            background: linear-gradient(to bottom, #ff2a6d, #05d9e8);
+        }
+        
+        /* Glow effects */
+        .glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(
+                circle at center,
+                rgba(255, 42, 109, 0.2) 0%,
+                rgba(5, 217, 232, 0.1) 30%,
+                rgba(177, 64, 245, 0.05) 60%,
+                transparent 100%
+            );
+            filter: blur(20px);
+            z-index: -1;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="logo">
-            <h1>CIPHERMAX</h1>
-        </div>
-        
-        <div class="loading-circle">
-            <div class="circle outer-ring"></div>
-            <div class="circle middle-ring"></div>
-            <div class="circle inner-ring"></div>
-            <div class="circle core">
-                <div class="core-inner"></div>
-            </div>
-        </div>
-        
-        <div class="loading-text">Initializing Security Protocols</div>
-        
-        <div class="typing-text">
-            <span id="typed-text"></span>
-        </div>
-        
-        <div class="progress-container">
-            <div class="progress-bar" id="progress-bar"></div>
-        </div>
-    </div>
+    <div class="particles" id="particles"></div>
+    <div class="glow"></div>
     
-    <div class="windows-style">
-        © 2025 Ciphermax Technologies 
+    <div class="loading-container">
+        <div class="progress-wrapper">
+            <div class="outer-circle" style="--progress: 0%"></div>
+            <div class="middle-circle" style="--progress: 0%"></div>
+            <div class="inner-circle" style="--progress: 0%">
+                <div class="progress-text">0<span class="percentage-symbol">%</span></div>
+            </div>
+            
+            <div class="orbits">
+                <div class="orbit"></div>
+                <div class="orbit"></div>
+                <div class="orbit"></div>
+            </div>
+            
+            <div class="rotating-elements">
+                <div class="element"></div>
+                <div class="element"></div>
+                <div class="element"></div>
+                <div class="element"></div>
+            </div>
+            
+            <div class="pulse"></div>
+        </div>
+        
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const typedTextElement = document.getElementById('typed-text');
-            const progressBar = document.getElementById('progress-bar');
-            const text = "Where Your Secrets Reach Maximum Security";
-            let charIndex = 0;
-            let progress = 0;
-            
-            // Start progress bar animation
-            const progressInterval = setInterval(() => {
-                progress += 100/13; // 13 seconds total
-                progressBar.style.width = `${progress}%`;
+        // Update progress circles
+        const outerCircle = document.querySelector('.outer-circle');
+        const middleCircle = document.querySelector('.middle-circle');
+        const innerCircle = document.querySelector('.inner-circle');
+        const progressText = document.querySelector('.progress-text');
+        let progress = 0;
+        const duration = 7000; // 7 seconds
+        const interval = 50;
+        const increments = 100 / (duration / interval);
+        
+        const progressInterval = setInterval(() => {
+            progress += increments;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(progressInterval);
                 
-                if (progress >= 100) {
-                    clearInterval(progressInterval);
-                    // Redirect to home page after loading completes
-                    setTimeout(() => {
-                        window.location.href = "home.html";
-                    }, 500);
-                }
-            }, 1000);
+                // Add a slight delay before redirecting
+                setTimeout(() => {
+                    window.location.href = 'home.html';
+                }, 800);
+            }
             
-            // Start typing animation after 4 seconds
-            setTimeout(() => {
-                const typeInterval = setInterval(() => {
-                    if (charIndex < text.length) {
-                        typedTextElement.textContent += text.charAt(charIndex);
-                        charIndex++;
-                    } else {
-                        clearInterval(typeInterval);
-                    }
-                }, 70); // Adjust typing speed to complete in ~7 seconds
-            }, 4000);
+            // Update progress indicators with slight delays between circles for visual effect
+            outerCircle.style.setProperty('--progress', `${progress}%`);
+            middleCircle.style.setProperty('--progress', `${Math.min(progress + 5, 100)}%`);
+            innerCircle.style.setProperty('--progress', `${Math.min(progress + 10, 100)}%`);
+            
+            // Update progress text
+            progressText.innerHTML = Math.round(progress) + '<span class="percentage-symbol">%</span>';
+        }, interval);
+        
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Random properties
+            const size = Math.random() * 8 + 2;
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            const delay = Math.random() * 15;
+            const opacity = Math.random() * 0.5 + 0.1;
+            
+            // Random color
+            const colors = ['#ff2a6d', '#05d9e8', '#b140f5', '#ffb443'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${posX}vw`;
+            particle.style.top = `${posY}vh`;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.opacity = opacity;
+            particle.style.background = color;
+            particle.style.boxShadow = `0 0 ${size * 2}px ${color}`;
+            
+            particlesContainer.appendChild(particle);
+        }
+        
+        // Add interactive effects
+        const progressWrapper = document.querySelector('.progress-wrapper');
+        
+        progressWrapper.addEventListener('mouseenter', () => {
+            document.querySelectorAll('.element').forEach(el => {
+                el.style.transform = 'translate(-50%, -50%) scale(1.5)';
+            });
+        });
+        
+        progressWrapper.addEventListener('mouseleave', () => {
+            document.querySelectorAll('.element').forEach(el => {
+                el.style.transform = 'translate(-50%, -50%) scale(1)';
+            });
         });
     </script>
 </body>
 </html>
+
+<!-- 田中 -->
